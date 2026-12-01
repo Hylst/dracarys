@@ -147,7 +147,8 @@ export default function App() {
               Entrer dans le Sanctuaire
             </button>
             <div className="mt-6 text-[13px] text-amber-100/60 leading-relaxed">
-              Créateur : <span className="text-amber-200 font-[700]">Geoffroy Streit (Hylst)</span>, avec IA
+              Créateur : <span className="text-amber-200 font-[700]">Geoffroy Streit (Hylst)</span>, avec IA<br />
+              Graphismes générés par IA
             </div>
           </div>
         </div>
@@ -288,7 +289,7 @@ export default function App() {
             <kbd className="px-1.5 py-[2px] rounded bg-zinc-900 text-amber-100 text-[11px]">Espace</kbd> feu • <kbd className="px-1.5 py-[2px] rounded bg-zinc-900 text-amber-100 text-[11px]">R</kbd> rugir • <kbd className="px-1.5 py-[2px] rounded bg-zinc-900 text-amber-100 text-[11px]">H</kbd> immersif
           </div>
           <div className="mt-2 flex items-center justify-between gap-2 md:hidden">
-            <span className="text-[10px] text-zinc-500">Créateur : Geoffroy Streit (Hylst), avec IA</span>
+            <span className="text-[10px] text-zinc-500">Geoffroy Streit (Hylst), IA, graphismes IA</span>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -413,7 +414,7 @@ export default function App() {
               Titan cornu, wyverne brasier, drake sylvestre, serpent boréal et dragon-mirage : proportions, os, ailes, queue et mouvement sont distincts.
             </div>
             <div className="text-[11.5px] text-amber-200/60 mt-1.5">
-              Créateur : <b className="text-amber-200">Geoffroy Streit (Hylst)</b>, avec IA
+              Créateur : <b className="text-amber-200">Geoffroy Streit (Hylst)</b>, avec IA, graphismes générés par IA
             </div>
           </div>
 
@@ -446,6 +447,7 @@ export default function App() {
               <p className="text-[16px]">
                 <b>Créateur :</b> <span className="text-amber-800 font-[700]">Geoffroy Streit (Hylst)</span>, avec IA
               </p>
+              <p><b>Graphismes :</b> générés par IA, modèles 3D et textures procédurales.</p>
               <hr className="border-amber-200/50" />
               <p><b>Moteur 3D :</b> Three.js + React Three Fiber</p>
               <p><b>Audio :</b> Web Audio API : musique orchestrale procédurale (drones, pads, chœurs formants, arpèges pentatoniques, percussions taiko, tonnerre), reverb convolution IR</p>

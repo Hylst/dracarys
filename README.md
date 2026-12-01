@@ -26,6 +26,11 @@ icônes et l'image Open Graph. Aucune ressource externe n'est chargée au runtim
 Fraunces, Fragment Mono et Plus Jakarta Sans sont servies localement, avec
 leurs licences OFL dans `public/fonts/licenses/`.
 
+## Crédits
+
+Créé par Geoffroy Streit (Hylst), avec l'aide d'une IA. Graphismes générés
+par IA.
+
 ## Licence
 
 AGPL-3.0-or-later. Voir `LICENSE`.
