@@ -1,4 +1,4 @@
-// ─── Dracarys : Procedural Audio Engine ───
+// Valdyr : Procedural Audio Engine
 // Créateur : Geoffroy Streit (Hylst), avec IA
 
 export class AudioEngine {

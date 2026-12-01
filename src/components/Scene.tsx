@@ -4,16 +4,16 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Float, Stars } from '@react-three/drei';
 import { AmbientDust, EmberParticles } from './Particles';
 
-function FloatingRock({ position, scale = 1, rot = 0 }: { position: [number,number,number], scale?: number, rot?: number }) {
+function FloatingRock({ position, scale = 1, rot = 0, reducedMotion = false }: { position: [number,number,number], scale?: number, rot?: number, reducedMotion?: boolean }) {
   const ref = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
-    if (!ref.current) return;
+    if (!ref.current || reducedMotion) return;
     const t = clock.elapsedTime;
     ref.current.position.y = position[1] + Math.sin(t*0.6 + position[0]) * 0.3;
     ref.current.rotation.y = rot + t * 0.08;
   });
   return (
-    <Float speed={1.2} rotationIntensity={0.13} floatIntensity={0.55}>
+    <Float speed={reducedMotion ? 0 : 1.2} rotationIntensity={reducedMotion ? 0 : 0.13} floatIntensity={reducedMotion ? 0 : 0.55}>
       <group ref={ref} position={position} scale={scale}>
         <mesh castShadow receiveShadow>
           <icosahedronGeometry args={[1.4, 1]} />
@@ -61,10 +61,10 @@ function RuinPillar({ position, h = 3.2 }: { position: [number,number,number], h
   );
 }
 
-function WaterPlane() {
+function WaterPlane({ reducedMotion = false }: { reducedMotion?: boolean }) {
   const ref = useRef<THREE.Mesh>(null);
   useFrame(({ clock }) => {
-    if (!ref.current) return;
+    if (!ref.current || reducedMotion) return;
     const mat = ref.current.material as THREE.MeshStandardMaterial;
     mat.opacity = 0.42 + Math.sin(clock.elapsedTime * 0.4) * 0.04;
   });
@@ -95,7 +95,7 @@ function CloudCluster({ position, scale = 1 }: { position: [number, number, numb
   );
 }
 
-export function SkyScene() {
+export function SkyScene({ reducedMotion = false }: { reducedMotion?: boolean }) {
   const { size } = useThree();
   const mobile = size.width < 768;
   const fogColor = new THREE.Color('#e9cda8');
@@ -104,7 +104,7 @@ export function SkyScene() {
       <fog attach="fog" args={[fogColor, 30, 110]} />
       <color attach="background" args={['#f3e4cd']} />
 
-      <Stars radius={96} depth={42} count={mobile ? 1100 : 3200} factor={1.8} fade speed={0.35} />
+      <Stars radius={96} depth={42} count={mobile ? 1100 : 3200} factor={1.8} fade speed={reducedMotion ? 0 : 0.35} />
 
       <ambientLight intensity={0.65} />
       <hemisphereLight args={['#ffe5c7', '#a68a6e', 0.62]} />
@@ -138,10 +138,10 @@ export function SkyScene() {
       <CloudCluster position={[2, 9.8, -18]} scale={1.8} />
       <CloudCluster position={[-18, 11, -22]} scale={2} />
 
-      <WaterPlane />
+      <WaterPlane reducedMotion={reducedMotion} />
 
-      <AmbientDust count={mobile ? 260 : 900} color="#ffe8c4" area={40} />
-      <EmberParticles count={mobile ? 60 : 180} />
+      <AmbientDust count={mobile ? 260 : 900} color="#ffe8c4" area={40} reducedMotion={reducedMotion} />
+      <EmberParticles count={mobile ? 60 : 180} reducedMotion={reducedMotion} />
 
       {/* Central platform */}
       <group position={[0, -2.5, 0]}>
@@ -181,13 +181,13 @@ export function SkyScene() {
         </mesh>
       </group>
 
-      <FloatingRock position={[-10.5, 3.2, -6.7]} scale={1.35} rot={0.47}/>
-      <FloatingRock position={[11.9, 4.15, -3.2]} scale={1.09} rot={2.1}/>
-      <FloatingRock position={[-2.7, 5.6, -13.2]} scale={0.82} rot={1.3}/>
-      <FloatingRock position={[7.4, 2.55, 12.4]} scale={1.22} rot={-0.9}/>
-      <FloatingRock position={[-12.1, 1.7, 9.4]} scale={0.96} rot={0.12}/>
-      <FloatingRock position={[14.6, 5.9, 6.7]} scale={0.76} rot={1.82}/>
-      <FloatingRock position={[-6.2, 6.8, -2.1]} scale={0.58} rot={0.73}/>
+      <FloatingRock position={[-10.5, 3.2, -6.7]} scale={1.35} rot={0.47} reducedMotion={reducedMotion}/>
+      <FloatingRock position={[11.9, 4.15, -3.2]} scale={1.09} rot={2.1} reducedMotion={reducedMotion}/>
+      <FloatingRock position={[-2.7, 5.6, -13.2]} scale={0.82} rot={1.3} reducedMotion={reducedMotion}/>
+      <FloatingRock position={[7.4, 2.55, 12.4]} scale={1.22} rot={-0.9} reducedMotion={reducedMotion}/>
+      <FloatingRock position={[-12.1, 1.7, 9.4]} scale={0.96} rot={0.12} reducedMotion={reducedMotion}/>
+      <FloatingRock position={[14.6, 5.9, 6.7]} scale={0.76} rot={1.82} reducedMotion={reducedMotion}/>
+      <FloatingRock position={[-6.2, 6.8, -2.1]} scale={0.58} rot={0.73} reducedMotion={reducedMotion}/>
 
       {/* Distant mountains */}
       {[

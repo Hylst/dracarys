@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 
-export function AmbientDust({ count = 800, color = '#ffe8c4', area = 35 }: { count?: number; color?: string; area?: number }) {
+export function AmbientDust({ count = 800, color = '#ffe8c4', area = 35, reducedMotion = false }: { count?: number; color?: string; area?: number; reducedMotion?: boolean }) {
   const ref = useRef<THREE.Points>(null);
   const { positions, seeds } = useMemo(() => {
     const positions = new Float32Array(count * 3);
@@ -17,6 +17,7 @@ export function AmbientDust({ count = 800, color = '#ffe8c4', area = 35 }: { cou
   }, [count, area]);
 
   useFrame(({ clock }) => {
+    if (reducedMotion) return;
     if (!ref.current) return;
     const pos = ref.current.geometry.attributes.position as THREE.BufferAttribute;
     const t = clock.elapsedTime;
@@ -47,7 +48,7 @@ export function AmbientDust({ count = 800, color = '#ffe8c4', area = 35 }: { cou
   );
 }
 
-export function EmberParticles({ count = 150, origin = new THREE.Vector3(0, 2, 0) }: { count?: number; origin?: THREE.Vector3 }) {
+export function EmberParticles({ count = 150, origin = new THREE.Vector3(0, 2, 0), reducedMotion = false }: { count?: number; origin?: THREE.Vector3; reducedMotion?: boolean }) {
   const ref = useRef<THREE.Points>(null);
   const { positions, seeds } = useMemo(() => {
     const positions = new Float32Array(count * 3);
@@ -64,6 +65,7 @@ export function EmberParticles({ count = 150, origin = new THREE.Vector3(0, 2, 0
   }, [count, origin.x, origin.y, origin.z]);
 
   useFrame(({ clock }) => {
+    if (reducedMotion) return;
     if (!ref.current) return;
     const pos = ref.current.geometry.attributes.position as THREE.BufferAttribute;
     const t = clock.elapsedTime;

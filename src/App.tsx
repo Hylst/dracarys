@@ -8,10 +8,11 @@ import { CameraRig, type CameraMode, resetMoveState } from './components/CameraR
 import { FireBreath, FireCone } from './components/FireBreath';
 import { dragonVariants, type DragonVariant } from './components/DragonTextures';
 import { audioEngine } from './audio/AudioEngine';
+import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 
-function PostFX() {
+function PostFX({ reducedMotion }: { reducedMotion: boolean }) {
   const { size } = useThree();
-  if (size.width < 768) return null;
+  if (reducedMotion || size.width < 768) return null;
   return (
     <EffectComposer>
       <Bloom luminanceThreshold={0.35} luminanceSmoothing={0.72} intensity={0.85} mipmapBlur />
@@ -33,10 +34,15 @@ export default function App() {
   const [showCredits, setShowCredits] = useState(false);
   const [immersive, setImmersive] = useState(false);
   const lastVolume = useRef(0.55);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => { audioEngine.setMasterVolume(masterVol); }, [masterVol]);
   useEffect(() => { audioEngine.setMusicVolume(musicVol); }, [musicVol]);
   useEffect(() => { audioEngine.setSfxVolume(sfxVol); }, [sfxVol]);
+
+  useEffect(() => {
+    if (reducedMotion && cameraMode === 'cine') setCameraMode('orbite');
+  }, [reducedMotion, cameraMode]);
 
   const startAudio = useCallback(async () => {
     await audioEngine.init();
@@ -121,12 +127,12 @@ export default function App() {
           }
         }}
       >
-        <SkyScene />
-        <Dragon ref={dragonRef} variant={variant} breathing={breathing} />
+        <SkyScene reducedMotion={reducedMotion} />
+        <Dragon ref={dragonRef} variant={variant} breathing={breathing} reducedMotion={reducedMotion} />
         <FireBreath active={breathing} originRef={dragonRef} color={fireColor} />
         <FireCone active={breathing} originRef={dragonRef} />
-        <CameraRig mode={cameraMode} targetRef={dragonRef as any} onModeChange={(m) => { resetMoveState(); setCameraMode(m); }} />
-        <PostFX />
+        <CameraRig mode={cameraMode} targetRef={dragonRef as any} reducedMotion={reducedMotion} onModeChange={(m) => { resetMoveState(); setCameraMode(m); }} />
+        <PostFX reducedMotion={reducedMotion} />
       </Canvas>
 
       {/* ─── Audio Start Overlay ─── */}
@@ -134,10 +140,10 @@ export default function App() {
         <div className="absolute inset-0 z-[100] flex items-center justify-center bg-[#0f0e12]/82 backdrop-blur-md">
           <div className="text-center px-6">
             <div style={{ fontFamily: "'Fraunces', serif" }} className="text-[52px] md:text-[72px] text-amber-100 font-[700] tracking-[-0.02em] leading-[0.95]">
-              Dracarys
+              Valdyr
             </div>
             <div className="mt-3 text-[15px] text-amber-200/80 max-w-[450px] mx-auto leading-relaxed">
-              Sanctuaire du Dragon 3D : Expérience immersive avec musique ambiante orchestrale procédurale, chœurs éthérés et effets sonores.
+              Sanctuaire des Dragons 3D : expérience immersive avec musique ambiante orchestrale procédurale, chœurs éthérés et effets sonores.
             </div>
             <button
               onClick={startAudio}
@@ -191,12 +197,12 @@ export default function App() {
         <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-4 md:px-10 pt-[18px] md:pt-[26px]">
           <div className="flex items-center gap-5">
             <div className="h-[40px] w-[40px] md:h-[46px] md:w-[46px] rounded-[15px] bg-[#151315] text-amber-100 flex items-center justify-center shadow-lg shadow-black/20">
-              <span style={{ fontFamily: "'Fraunces', serif" }} className="text-[22px] font-[700] tracking-tight">D</span>
+              <span style={{ fontFamily: "'Fraunces', serif" }} className="text-[22px] font-[700] tracking-tight">V</span>
             </div>
             <div>
-              <div className="hidden md:block text-[11px] tracking-widest text-zinc-700 font-semibold">SANCTUAIRE • VALDYR</div>
+              <div className="hidden md:block text-[11px] tracking-widest text-zinc-700 font-semibold">SANCTUAIRE DES DRAGONS</div>
               <div style={{ fontFamily: "'Fraunces', serif" }} className="text-[24px] md:text-[34px] text-zinc-900 tracking-[-0.018em] leading-[1.03] font-[700]">
-                Dracarys
+                Valdyr
               </div>
             </div>
           </div>
@@ -316,6 +322,9 @@ export default function App() {
               </button>
             </div>
           </div>
+          {reducedMotion && (
+            <div className="mt-2 text-[10px] text-zinc-500">Mouvement réduit actif</div>
+          )}
         </div>
       </div>
 
@@ -328,7 +337,9 @@ export default function App() {
               <div className="flex rounded-full bg-white/[0.07] border border-white/10 p-1 text-[11.5px] font-[600]">
                 {(['orbite','libre','cine'] as CameraMode[]).map(m => (
                   <button key={m} onClick={()=> { resetMoveState(); setCameraMode(m); }}
-                    className={`min-h-11 px-3 py-1 rounded-full transition cursor-pointer ${cameraMode===m ? 'bg-amber-100 text-zinc-900' : 'text-amber-100/80 hover:text-amber-50'}`}
+                    disabled={reducedMotion && m === 'cine'}
+                    title={reducedMotion && m === 'cine' ? 'Désactivé par le réglage mouvement réduit' : undefined}
+                    className={`min-h-11 px-3 py-1 rounded-full transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${cameraMode===m ? 'bg-amber-100 text-zinc-900' : 'text-amber-100/80 hover:text-amber-50'}`}
                   >
                     {m === 'orbite' ? 'Orbite' : m === 'libre' ? 'Libre' : 'Cinéma'}
                   </button>

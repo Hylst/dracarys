@@ -1,6 +1,6 @@
-# Dracarys
+# Valdyr
 
-Sanctuaire du Dragon 3D servi sur https://games.hylst.fr/dracarys/.
+Sanctuaire des Dragons 3D servi sur https://games.hylst.fr/dracarys/.
 
 ## Contenu
 

@@ -14,10 +14,12 @@ export function CameraRig({
   mode,
   targetRef: _targetRef,
   onModeChange,
+  reducedMotion = false,
 }: {
   mode: CameraMode;
   targetRef: React.RefObject<THREE.Object3D | null>;
   onModeChange: (m: CameraMode) => void;
+  reducedMotion?: boolean;
 }) {
   const { camera, gl } = useThree();
   const yaw = useRef(0.22);
@@ -29,7 +31,7 @@ export function CameraRig({
     const down = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
       if (k === 'f') { onModeChange(mode === 'libre' ? 'orbite' : 'libre'); return; }
-      if (k === 'c') { onModeChange(mode === 'cine' ? 'orbite' : 'cine'); return; }
+      if (k === 'c' && !reducedMotion) { onModeChange(mode === 'cine' ? 'orbite' : 'cine'); return; }
       if (['w','z','arrowup'].includes(k)) moveState.fwd = true;
       if (['s','arrowdown'].includes(k)) moveState.back = true;
       if (['a','q','arrowleft'].includes(k)) moveState.left = true;
@@ -64,7 +66,7 @@ export function CameraRig({
       window.removeEventListener('keyup', up);
       window.removeEventListener('keyup', keyUpShiftCheck);
     };
-  }, [mode, onModeChange]);
+  }, [mode, onModeChange, reducedMotion]);
 
   // Pointer lock for libre mode
   useEffect(() => {
@@ -137,7 +139,7 @@ export function CameraRig({
       return;
     }
 
-    if (mode === 'cine') {
+    if (mode === 'cine' && !reducedMotion) {
       const t = state.clock.elapsedTime * 0.20;
       const r = 26;
       camera.position.set(Math.cos(t)*r, 9 + Math.sin(t*0.72)*1.5, Math.sin(t)*r);

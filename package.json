@@ -1,5 +1,5 @@
 {
-  "name": "dracarys-hylst",
+  "name": "valdyr-hylst",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -31,7 +31,7 @@
     "vite": "7.3.2",
     "vite-plugin-singlefile": "2.3.0"
   },
-  "description": "Dracarys : sanctuaire du dragon 3D, cinq morphologies animées, souffle de feu, rugissement et caméra orbitale au doigt.",
+  "description": "Valdyr : sanctuaire des dragons 3D, cinq morphologies animées, souffle de feu, rugissement et caméra orbitale au doigt.",
   "license": "AGPL-3.0-or-later",
   "author": "Geoffroy (Hylst)"
 }

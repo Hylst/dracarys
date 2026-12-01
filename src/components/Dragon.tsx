@@ -248,7 +248,7 @@ const dragonMorphs: Record<DragonVariant, DragonMorph> = {
   }
 };
 
-export const Dragon = forwardRef<DragonAPI, { variant: DragonVariant; breathing: boolean }>(function Dragon({ variant, breathing }, ref) {
+export const Dragon = forwardRef<DragonAPI, { variant: DragonVariant; breathing: boolean; reducedMotion?: boolean }>(function Dragon({ variant, breathing, reducedMotion = false }, ref) {
   const root = useRef<THREE.Group>(null);
   const body = useRef<THREE.Group>(null);
   const headPivot = useRef<THREE.Group>(null);   // top of neck
@@ -343,6 +343,11 @@ export const Dragon = forwardRef<DragonAPI, { variant: DragonVariant; breathing:
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     if (!root.current) return;
+    if (reducedMotion) {
+      root.current.position.set(0, 3, 0);
+      root.current.rotation.set(0, 0, 0);
+      return;
+    }
 
     // ═══ FLIGHT PATH ═══
     // Lemniscate-like figure 8 with breathing altitude
