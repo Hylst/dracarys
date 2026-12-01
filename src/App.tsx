@@ -265,7 +265,7 @@ export default function App() {
               onMouseDown={() => fireMeter > 6 && setBreathing(true)}
               onMouseUp={() => setBreathing(false)}
               onMouseLeave={() => setBreathing(false)}
-              onTouchStart={(e)=>{ e.preventDefault(); fireMeter > 6 && setBreathing(true);}}
+              onTouchStart={()=>{ fireMeter > 6 && setBreathing(true);}}
               onTouchEnd={()=>setBreathing(false)}
               className={`pointer-events-auto flex-1 min-h-11 rounded-[15px] px-4 py-2.5 md:py-[13px] font-[700] text-[14.3px] transition shadow-sm cursor-pointer ${
                 breathing
